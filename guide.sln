@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31205.134
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "guide", "guide\guide.csproj", "{BEC0A4DC-B869-487F-AB2E-EA7C9387D3AC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "guide.DAL", "guide.DAL\guide.DAL.csproj", "{6C42BEE6-AF08-48CE-A247-3A8D587EFEB8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "guide.BLL", "guide.BLL\guide.BLL.csproj", "{11E2E527-9D94-4A4C-9675-A87209A313BD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BEC0A4DC-B869-487F-AB2E-EA7C9387D3AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BEC0A4DC-B869-487F-AB2E-EA7C9387D3AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BEC0A4DC-B869-487F-AB2E-EA7C9387D3AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BEC0A4DC-B869-487F-AB2E-EA7C9387D3AC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C42BEE6-AF08-48CE-A247-3A8D587EFEB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C42BEE6-AF08-48CE-A247-3A8D587EFEB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C42BEE6-AF08-48CE-A247-3A8D587EFEB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C42BEE6-AF08-48CE-A247-3A8D587EFEB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11E2E527-9D94-4A4C-9675-A87209A313BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11E2E527-9D94-4A4C-9675-A87209A313BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11E2E527-9D94-4A4C-9675-A87209A313BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11E2E527-9D94-4A4C-9675-A87209A313BD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {67B5813A-B096-41D3-8D2B-7E9DF28ECEA9}
+	EndGlobalSection
+EndGlobal

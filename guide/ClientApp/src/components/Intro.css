@@ -1,0 +1,22 @@
+﻿.Intro_inner {
+    background: url("./media/intro.jpg");
+    background-repeat: no-repeat;
+    background-position: 50% 0;
+    background-size: cover;
+    max-width: 100%;
+    padding: 200px;
+}
+
+.Intro_inner p {
+    text-align: center;
+}
+
+.btn_center {
+    margin: 0 auto;
+    display: block;
+}
+
+.container {
+    max-width: 100%;
+    padding: 0;
+}

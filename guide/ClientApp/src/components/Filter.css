@@ -1,0 +1,48 @@
+﻿.filter_wrapper {
+    position: relative;
+    display: inline-block;
+    padding: 10px 240px;
+    width: 100%;
+}
+
+.filter_button {
+    border: 1px solid rgba(4,16,82,0.2);
+    border-radius: 10px;
+    padding: 2px 16px;
+    background-color: #DBF3F7;
+    cursor: pointer;
+    font-weight: 500;
+    color: black;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.btn_flt_nav {
+    font-family: Arial, Helvetica, sans-serif;
+    border: none;
+    color: lightsalmon;
+    background: white;
+    padding: 2px 16px;
+}
+
+.subject_input {
+    border-radius: 10px;
+    border: 1px solid rgba(4,16,82,0.2);
+    padding: 2px 16px;
+    margin-right: 5px;
+}
+
+.btn_flt_nav:hover {
+    color: white;
+}
+
+.filter_button:hover {
+    background-color: #00A5D8;
+    border: 1px solid #00A5D8;
+    color: white;
+}
+
+    .filter_button:focus {
+        outline: 1px dashed;
+        outline: 1px auto -webkit-focus-ring-color;
+    }

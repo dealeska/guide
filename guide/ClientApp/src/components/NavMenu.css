@@ -1,0 +1,31 @@
+﻿a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}
+
+html {
+    font-size: 14px;
+}
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.navMenu {
+    padding: 10px 250px;
+    position: absolute;
+    width: 100%;
+    border: 0px;
+}
+
+    .navMenu:before {
+        background: #D0D3D4;
+
+    }
+
+
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
