@@ -33,9 +33,11 @@ namespace guide.Controllers
         {
             try
             {
-                IEnumerable<CourseDTO> courses;
-                if (Request.Query.ContainsKey("subject"))
-                    courses = BLL.CourseManager.Instance.GetCourses(subject: Request.Query["subject"]);
+                if (!BLL.UserManager.Instance.IsUserSubscribed(User.Identity.Name, courseId))\n                {\n                    return Forbid();
+                }
+                reviewData.Author = new UserDTO {Username = User.Identity.Name};\n                BLL.CourseManager.Instance.AddReviewToCourse(reviewData, courseId);\n                return Ok(new { Status="Success"});
+            }
+            catch (Exception e)
                 else
                     courses = BLL.CourseManager.Instance.GetCourses();
                 return Ok(courses);
