@@ -184,7 +184,11 @@ namespace guide.Controllers
             try
             {
                 reviewData.Author = new UserDTO {Username = User.Identity.Name};
-                BLL.CourseManager.Instance.AddReviewToCourse(reviewData, courseId);
+                if (!BLL.CourseManager.Instance.IsUserAuthorizedForCourseStep(User.Identity.Name, courseId, courseStepId))
+                {
+                    return Forbid();
+                }
+                BLL.CourseManager.Instance.AddReviewToCourseStep(reviewData, courseId, courseStepId);
                 return Ok(new { Status="Success"});
             }
             catch (Exception e)
