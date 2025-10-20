@@ -12,11 +12,12 @@ namespace guide.Controllers
 {
     [ApiController]
     [Route("auth")]
-    public class UsersController : ControllerBase
-    {
-        [HttpPost("token")]
-        public IActionResult Token(AuthDTO authData)
+        }
+        [HttpPut("register")]
+        [AllowAnonymous]
+        public IActionResult RegisterUser(AuthDTO registerData)
         {
+            try
             var fullData = BLL.UserManager.Instance.CheckAuthData(authData);
             if (fullData == null)
             {
