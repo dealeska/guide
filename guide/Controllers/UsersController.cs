@@ -20,7 +20,7 @@ namespace guide.Controllers
             var fullData = BLL.UserManager.Instance.CheckAuthData(authData);
             if (fullData == null)
             {
-                Response.StatusCode = 418;
+                Response.StatusCode = 401;
                 return new EmptyResult();
             }
 
