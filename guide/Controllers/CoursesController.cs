@@ -199,6 +199,10 @@ namespace guide.Controllers
         {
             try
             {
+                if (!BLL.UserManager.Instance.IsUserSubscribed(User.Identity.Name, courseId))
+                {
+                    return Forbid();
+                }
                 reviewData.Author = new UserDTO {Username = User.Identity.Name};
                 BLL.CourseManager.Instance.AddReviewToCourseStep(reviewData, courseId, courseStepId);
                 return Ok(new { Status="Success"});
