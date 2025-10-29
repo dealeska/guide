@@ -104,7 +104,7 @@ namespace guide.Controllers
             try
             {
                 Response.StatusCode = 200;
-                BLL.CourseManager.Instance.EditCourse(course, courseId);
+                BLL.CourseManager.Instance.EditCourse(course, courseId, User.Identity.Name);
                 return Ok();
             }
             catch (Exception e)
