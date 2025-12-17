@@ -89,6 +89,10 @@ namespace guide.Controllers
             try
             {
                 Response.StatusCode = 200;
+                if (!BLL.CourseManager.Instance.IsUserCourseOwner(User.Identity.Name, courseId) && !User.IsInRole("Admin"))
+                {
+                    return Forbid();
+                }
                 return Ok(BLL.CourseManager.Instance.CreateCourse(course, User.Identity.Name));
             }
             catch (Exception e)
