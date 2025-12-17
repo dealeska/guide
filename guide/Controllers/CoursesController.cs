@@ -33,7 +33,7 @@ namespace guide.Controllers
         {
             try
             {
-                IEnumerable<CourseDTO> courses;
+                return Ok(BLL.CourseManager.Instance.AddStep(courseStep, courseId, User.Identity.Name));
                 if (Request.Query.ContainsKey("subject"))
                     courses = BLL.CourseManager.Instance.GetCourses(subject: Request.Query["subject"]);
                 else
