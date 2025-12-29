@@ -33,6 +33,10 @@ namespace guide.Controllers
         {
             try
             {
+                if (!BLL.UserManager.Instance.IsUserSubscribed(User.Identity.Name, courseId))
+                {
+                    return Forbid();
+                }
                 IEnumerable<CourseDTO> courses;
                 if (Request.Query.ContainsKey("subject"))
                     courses = BLL.CourseManager.Instance.GetCourses(subject: Request.Query["subject"]);
