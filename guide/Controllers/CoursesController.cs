@@ -29,6 +29,7 @@ namespace guide.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public IActionResult Get()
         {
             try
