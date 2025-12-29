@@ -83,7 +83,7 @@ namespace guide.Controllers
         }
 
         [HttpPut]
-        [Authorize]
+        [Authorize(Roles = "Teacher,Admin")]
         public IActionResult CreateCourse(CourseDTO course)
         {
             try
