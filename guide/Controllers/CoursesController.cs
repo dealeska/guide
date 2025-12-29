@@ -243,6 +243,11 @@ namespace guide.Controllers
         {
             try
             {
+                var course = BLL.CourseManager.Instance.GetCourse(courseId, User.Identity.Name);
+                if (course != null && course.Author.Username == User.Identity.Name)
+                {
+                    return Forbid("You cannot subscribe to your own course.");
+                }
                 BLL.CourseManager.Instance.Subscribe(User.Identity.Name, courseId);
                 return Ok(new {Message = "Success"});
             }
