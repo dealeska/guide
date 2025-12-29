@@ -67,7 +67,7 @@ namespace guide.Controllers
             catch (Exception e)
             {
                 Console.WriteLine(e);
-                return Ok(new {Message = e.Message});
+                return StatusCode(500, new { Message = "An unexpected error occurred during registration." });
             }
         }
         
