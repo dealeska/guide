@@ -137,6 +137,10 @@ namespace guide.Controllers
         {
             try
             {
+                if (!BLL.CourseManager.Instance.IsUserCourseOwner(User.Identity.Name, courseId))
+                {
+                    return StatusCode(403, new { Error = "You are not authorized to add steps to this course." });
+                }
                 return Ok(BLL.CourseManager.Instance.AddStep(courseStep, courseId));
             }
             catch (Exception e)
