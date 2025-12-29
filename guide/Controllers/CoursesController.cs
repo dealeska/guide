@@ -184,6 +184,10 @@ namespace guide.Controllers
             try
             {
                 reviewData.Author = new UserDTO {Username = User.Identity.Name};
+                if (!BLL.UserManager.Instance.IsUserSubscribed(User.Identity.Name, courseId))
+                {
+                    return StatusCode(403, new { Error = "You are not authorized to add a review to this course." });
+                }
                 BLL.CourseManager.Instance.AddReviewToCourse(reviewData, courseId);
                 return Ok(new { Status="Success"});
             }
