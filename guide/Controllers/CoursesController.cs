@@ -252,7 +252,7 @@ namespace guide.Controllers
             }
         }
         
-        [HttpOptions("{courseId:int}")]
+        [HttpPost("{courseId:int}/mark")]
         [Authorize]
         public IActionResult SetMarkForCourse(long courseId)
         {
