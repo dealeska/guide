@@ -89,6 +89,10 @@ namespace guide.Controllers
             try
             {
                 Response.StatusCode = 200;
+                if (!BLL.CourseManager.Instance.IsUserCourseOwner(User.Identity.Name, courseId))
+                {
+                    return StatusCode(403, new { Error = "You are not authorized to edit this course." });
+                }
                 return Ok(BLL.CourseManager.Instance.CreateCourse(course, User.Identity.Name));
             }
             catch (Exception e)
