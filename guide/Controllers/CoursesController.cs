@@ -147,12 +147,12 @@ namespace guide.Controllers
 
         [HttpDelete("{courseId:int}/steps/{courseStepId:int}")]
         [Authorize]
-        public IActionResult RemoveStep(int courseStepId)
+        public IActionResult RemoveStep(int courseId, int courseStepId)
         {
             try
             {
                 Response.StatusCode = 200;
-                BLL.CourseManager.Instance.RemoveStep(courseStepId);
+                BLL.CourseManager.Instance.RemoveStep(User.Identity.Name, courseId, courseStepId);
                 return Ok();
             }
             catch (Exception e)
