@@ -8,6 +8,7 @@ using guide.BLL.ModelsDTO;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
@@ -239,6 +240,7 @@ namespace guide.Controllers
 
         [HttpGet("subscribe/{courseId:int}")]
         [Authorize]
+        [ValidateAntiForgeryToken]
         public IActionResult Subscribe(int courseId)
         {
             try
