@@ -7,6 +7,7 @@ using guide.BLL.ModelsDTO;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
+using System.Threading.Tasks;
 
 namespace guide.Controllers
 {
@@ -15,13 +16,16 @@ namespace guide.Controllers
     public class UsersController : ControllerBase
     {
         [HttpPost("token")]
-        public IActionResult Token(AuthDTO authData)
+        public async Task<IActionResult> Token(AuthDTO authData)
         {
             var fullData = BLL.UserManager.Instance.CheckAuthData(authData);
             if (fullData == null)
             {
                 Response.StatusCode = 418;
                 return new EmptyResult();
+                // Implement progressive delays or other brute-force protection here.
+                // For example, a simple delay:
+                // await Task.Delay(1000); // 1 second delay for failed attempts
             }
 
             var claims = new List<Claim>()
