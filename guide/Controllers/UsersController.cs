@@ -17,6 +17,7 @@ namespace guide.Controllers
         [HttpPost("token")]
         public IActionResult Token(AuthDTO authData)
         {
+            // TODO: Implement rate-limiting and account lockout mechanisms here
             var fullData = BLL.UserManager.Instance.CheckAuthData(authData);
             if (fullData == null)
             {
