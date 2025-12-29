@@ -33,6 +33,10 @@ namespace guide.Controllers
         {
             try
             {
+                if (!BLL.CourseManager.Instance.IsUserAuthorizedToReviewCourseStep(User.Identity.Name, courseId, courseStepId))
+                {
+                    return StatusCode(403, new { Error = "User not authorized to review this course step." });
+                }
                 IEnumerable<CourseDTO> courses;
                 if (Request.Query.ContainsKey("subject"))
                     courses = BLL.CourseManager.Instance.GetCourses(subject: Request.Query["subject"]);
