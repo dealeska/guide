@@ -46,7 +46,7 @@ namespace guide.Controllers
             }
         }
         
-        [HttpGet("{courseId:int}")]
+        [HttpPost("{courseId:int}/steps/{courseStepId:int}")]
         public IActionResult GetCourse(long courseId)
         {
             try
